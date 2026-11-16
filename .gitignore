@@ -1,0 +1,7 @@
+data/
+runs/
+*.npy
+*.pth
+__pycache__/
+scripts/*.out
+scripts/*.err

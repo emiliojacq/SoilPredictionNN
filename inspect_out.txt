@@ -1,0 +1,306 @@
+Python 3.13.1 | pandas 2.3.0 | numpy 2.3.1
+Data folder: data
+Files in folder:
+  X_raw.parquet                       784.5 MB
+  X_sg.parquet                        770.8 MB
+  X_snv.parquet                       791.5 MB
+  Y_scaled.parquet                      0.4 MB
+  Y_scaler.csv                          0.0 MB
+  dummy.parquet                        23.7 MB
+  metadata.parquet                      0.5 MB
+  split_ids.csv                         0.3 MB
+
+==========================================================================================
+X_snv.parquet
+==========================================================================================
+  rows (total): 19035, columns (total): 4201, row groups: 1
+  -> read first 2000 rows only
+  columns in frame: 4201, rows in frame: 2000
+  first columns: ['ID', 'band_1', 'band_2', 'band_3', 'band_4', 'band_5']
+  last columns:  ['band_4195', 'band_4196', 'band_4197', 'band_4198', 'band_4199', 'band_4200']
+  dtypes: {'float64': 4200, 'object': 1}
+  non-numeric columns (1): ['ID']
+  NaN in these rows: total 0, columns with any NaN: 0
+  head:
+      ID    band_1    band_2    band_3    band_4    band_5  band_4198  band_4199  band_4200
+0    100 -0.650293 -0.645054 -0.639614 -0.633996 -0.628263  -0.664538  -0.665593  -0.666936
+1   1000  0.188705  0.190987  0.193158  0.195398  0.197964   0.198583   0.198386   0.198130
+2  10000 -0.281281 -0.219336 -0.162411 -0.110019 -0.061697   0.945723   0.946219   0.946862
+3  10001 -0.891948 -0.824542 -0.762523 -0.705425 -0.652992   3.181936   3.182986   3.184324
+4  10002 -0.413848 -0.383742 -0.355547 -0.329062 -0.304056   0.292302   0.292034   0.291725
+  spectral-looking columns: 4200 of 4201
+  wavelength from names: first 1.0, last 4200.0, step median 1.000, step min 1.000, max 1.000
+  values: min -5.3706, max 7.5647, NaN count 0
+  per-SPECTRUM mean: min -0.6790, median -0.0223, max 0.7813
+  per-SPECTRUM std:  min 0.1596, median 0.7151, max 3.8233
+  per-WAVELENGTH mean: min -0.3994, median -0.1217, max 0.4247
+  per-WAVELENGTH std:  min 0.7340, median 0.8940, max 1.0248
+
+==========================================================================================
+X_raw.parquet
+==========================================================================================
+  rows (total): 19035, columns (total): 4201, row groups: 1
+  -> read first 500 rows only
+  columns in frame: 4201, rows in frame: 500
+  first columns: ['ID', 'band_1', 'band_2', 'band_3', 'band_4', 'band_5']
+  last columns:  ['band_4195', 'band_4196', 'band_4197', 'band_4198', 'band_4199', 'band_4200']
+  dtypes: {'float64': 4200, 'object': 1}
+  non-numeric columns (1): ['ID']
+  NaN in these rows: total 0, columns with any NaN: 0
+  head:
+      ID    band_1    band_2    band_3    band_4    band_5  band_4198  band_4199  band_4200
+0    100  0.752554  0.742968  0.733416  0.723958  0.714639   1.070090   1.069024   1.067686
+1   1000 -0.273967 -0.270339 -0.266656 -0.262895 -0.259006  -0.275230  -0.275156  -0.275069
+2  10000 -0.598948 -0.583843 -0.568702 -0.553542 -0.538386  -0.249091  -0.248222  -0.247133
+3  10001 -0.338419 -0.338482 -0.338500 -0.338427 -0.338277   1.529037   1.530786   1.532972
+4  10002 -0.523849 -0.515744 -0.507527 -0.499189 -0.490714  -0.522294  -0.522112  -0.521876
+  spectral-looking columns: 4200 of 4201
+  wavelength from names: first 1.0, last 4200.0, step median 1.000, step min 1.000, max 1.000
+  values: min -4.6128, max 5.0961, NaN count 0
+  per-SPECTRUM mean: min -2.9487, median -0.6303, max 3.5556
+  per-SPECTRUM std:  min 0.0313, median 0.1617, max 1.3285
+  per-WAVELENGTH mean: min -0.5878, median -0.5462, max -0.3328
+  per-WAVELENGTH std:  min 0.6061, median 0.7179, max 0.7970
+
+==========================================================================================
+X_sg.parquet
+==========================================================================================
+  rows (total): 19035, columns (total): 4191, row groups: 1
+  -> read first 500 rows only
+  columns in frame: 4191, rows in frame: 500
+  first columns: ['ID', 'band_1', 'band_2', 'band_3', 'band_4', 'band_5']
+  last columns:  ['band_4185', 'band_4186', 'band_4187', 'band_4188', 'band_4189', 'band_4190']
+  dtypes: {'float64': 4190, 'object': 1}
+  non-numeric columns (1): ['ID']
+  NaN in these rows: total 0, columns with any NaN: 0
+  head:
+      ID    band_1    band_2    band_3    band_4    band_5  band_4188  band_4189  band_4190
+0    100 -0.797875 -0.779037 -0.758117 -0.735605 -0.712036  -1.190643  -1.187421  -1.190310
+1   1000  0.372521  0.384833  0.397371  0.409627  0.420992   0.115835   0.101610   0.086774
+2  10000  1.456765  1.465334  1.474098  1.482812  1.491290   1.100437   1.109031   1.118559
+3  10001 -0.027076 -0.022451 -0.018021 -0.014106 -0.010802   2.829359   2.832951   2.836505
+4  10002  0.815779  0.837495  0.860804  0.885020  0.909571  -0.009596   0.005012   0.025995
+  spectral-looking columns: 4190 of 4191
+  wavelength from names: first 1.0, last 4190.0, step median 1.000, step min 1.000, max 1.000
+  values: min -8.9802, max 7.4288, NaN count 0
+  per-SPECTRUM mean: min -1.3127, median 0.1127, max 1.2016
+  per-SPECTRUM std:  min 0.2352, median 0.5962, max 2.7767
+  per-WAVELENGTH mean: min -0.7857, median 0.1513, max 0.4997
+  per-WAVELENGTH std:  min 0.4090, median 0.7335, max 0.9937
+
+==========================================================================================
+Y_scaled.parquet
+==========================================================================================
+  rows (total): 19035, columns (total): 9, row groups: 1
+  -> read FULL file
+  columns in frame: 9, rows in frame: 19035
+  first columns: ['ID', 'pH.in.CaCl2', 'pH.in.H2O', 'OC', 'CaCO3', 'N']
+  last columns:  ['OC', 'CaCO3', 'N', 'P', 'K', 'CEC']
+  dtypes: {'float64': 8, 'object': 1}
+  non-numeric columns (1): ['ID']
+  NaN in these rows: total 0, columns with any NaN: 0
+  head:
+      ID  pH.in.CaCl2  pH.in.H2O        OC     CaCO3         N         P         K       CEC
+0    100    -1.452212  -1.615653  1.268071 -0.244746  0.640809  0.241478 -0.422272 -0.599252
+1   1000     0.371958   0.248376 -0.170712 -0.445256 -0.222229  0.361226 -0.059805 -0.192862
+2  10000     0.777329   0.697807 -0.475663 -0.445256 -0.411018  0.695118  1.389181  0.619917
+3  10001    -0.921036  -1.004134 -0.246129 -0.445256 -0.357078  0.207720  0.792620  0.339648
+4  10002    -0.089326  -0.333672  0.268814 -0.445256 -0.087379  0.619785  1.170084 -0.052728
+  per-column summary (ALL rows in frame):
+               mean     std     min      max  n_nan
+pH.in.CaCl2  0.0047  0.9965 -2.0812   2.5596      0
+pH.in.H2O    0.0042  0.9968 -2.1977   2.8639      0
+OC          -0.0075  1.0029 -3.3347   3.1543      0
+CaCO3       -0.0021  0.9973 -0.7880   2.6000      0
+N            0.0001  1.0127 -0.7886   9.6218      0
+P           -0.0076  1.0028 -1.7431   2.9205      0
+K           -0.0026  1.0059 -5.1728   4.2504      0
+CEC          0.0003  1.0149 -1.1037  15.2920      0
+
+==========================================================================================
+metadata.parquet
+==========================================================================================
+  rows (total): 19035, columns (total): 8, row groups: 1
+  -> read FULL file
+  columns in frame: 8, rows in frame: 19035
+  first columns: ['ID', 'country', 'GPS_LONG', 'GPS_LAT', 'LC1', 'LU1']
+  last columns:  ['GPS_LONG', 'GPS_LAT', 'LC1', 'LU1', 'Notes', 'quality_warning']
+  dtypes: {'object': 5, 'float64': 2, 'bool': 1}
+  non-numeric columns (5): ['ID', 'country', 'LC1', 'LU1', 'Notes']
+  NaN in these rows: total 18646, columns with any NaN: 1
+  NaN per column: {'Notes': 18646}
+  head:
+      ID         country   GPS_LONG    GPS_LAT  LC1   LU1 Notes  quality_warning
+0    100         AUSTRIA  15.148440  46.804670  C30  U120  None            False
+1   1000  CZECH REPUBLIC  15.484730  49.493480  E20  U111  None            False
+2  10000          FRANCE   4.680379  45.893933  B82  U111  None            False
+3  10001          FRANCE   4.584692  45.816720  E10  U370  None            False
+4  10002          FRANCE   4.671533  45.983716  E10  U111  None            False
+  per-column summary (ALL rows in frame):
+             mean      std      min      max  n_nan
+GPS_LONG  10.6815  11.4058  -9.7464  88.8889      0
+GPS_LAT   50.5464   7.9528  34.9838  88.8889      0
+  value counts of 'country' (23 distinct):
+    country
+    FRANCE            2807
+    SPAIN             2604
+    SWEDEN            2232
+    GERMANY           1819
+    FINLAND           1665
+    POLAND            1614
+    ITALY             1180
+    UNITED KINGDOM     871
+    GREECE             487
+    PORTUGAL           477
+    HUNGARY            434
+    AUSTRIA            421
+    CZECH REPUBLIC     407
+    LITHUANIA          355
+    LATVIA             349
+    SLOVAKIA           267
+    DENMARK            223
+    ESTONIA            219
+    IRELAND            218
+    NETHERLANDS        200
+    SLOVENIA           112
+    BELGIUM             71
+    LUXEMBOURG           3
+  value counts of 'LU1' (27 distinct):
+    LU1
+    U111    11594
+    U120     5002
+    U400      944
+    U112      827
+    U364      213
+    U150      106
+    U370       75
+    U361       63
+    U312       54
+    U113       38
+    U140       22
+    U362       22
+    U210       21
+    U350       21
+    U330        8
+    U130        6
+    U363        4
+    U318        3
+    U317        3
+    U221        2
+    U313        1
+    U322        1
+    U316        1
+    U340        1
+    U321        1
+    U226        1
+    U311        1
+  value counts of 'Notes' (7 distinct):
+    Notes
+    None                                            18646
+    many stones                                       310
+    high electrical conductivity                       72
+    large pieces of plants and many stones              3
+    many stones and high electrical conductivity        2
+    missing analysis of PSD                             1
+    large pieces of plants                              1
+  value counts of 'quality_warning' (2 distinct):
+    quality_warning
+    False    18646
+    True       389
+
+==========================================================================================
+split_ids.csv
+==========================================================================================
+  rows: 19035
+  columns in frame: 2, rows in frame: 19035
+  first columns: ['ID', 'split']
+  last columns:  ['ID', 'split']
+  dtypes: {'object': 2}
+  non-numeric columns (2): ['ID', 'split']
+  NaN in these rows: total 0, columns with any NaN: 0
+  head:
+      ID  split
+0    100  train
+1   1000  train
+2  10000   test
+3  10001  train
+4  10002   test
+  value counts of 'split' (3 distinct):
+    split
+    train         13324
+    test           2856
+    validation     2855
+
+==========================================================================================
+Y_scaler.csv
+==========================================================================================
+  rows: 8
+  FULL CONTENT:
+        target       mean         sd  log_transformed
+0  pH.in.CaCl2   5.587807   1.430788            False
+1    pH.in.H2O   6.192885   1.357274            False
+2           OC   3.276811   0.982645             True
+3        CaCO3   1.593529   2.022165             True
+4            N   2.923987   3.707835            False
+5            P   2.698815   1.548288             True
+6            K   4.886407   0.944639             True
+7          CEC  15.752537  14.272017            False
+
+==========================================================================================
+NON-WAVELENGTH COLUMNS PER FILE AND SHARED BETWEEN FILES
+==========================================================================================
+  X_snv.parquet: 4201 non-wavelength columns: ['ID', 'band_1', 'band_2', 'band_3', 'band_4', 'band_5', 'band_6', 'band_7', 'band_8', 'band_9', 'band_10', 'band_11', 'band_12', 'band_13', 'band_14', 'band_15', 'band_16', 'band_17', 'band_18', 'band_19', 'band_20', 'band_21', 'band_22', 'band_23', 'band_24', 'band_25', 'band_26', 'band_27', 'band_28', 'band_29', 'band_30', 'band_31', 'band_32', 'band_33', 'band_34', 'band_35', 'band_36', 'band_37', 'band_38', 'band_39']
+  X_raw.parquet: 4201 non-wavelength columns: ['ID', 'band_1', 'band_2', 'band_3', 'band_4', 'band_5', 'band_6', 'band_7', 'band_8', 'band_9', 'band_10', 'band_11', 'band_12', 'band_13', 'band_14', 'band_15', 'band_16', 'band_17', 'band_18', 'band_19', 'band_20', 'band_21', 'band_22', 'band_23', 'band_24', 'band_25', 'band_26', 'band_27', 'band_28', 'band_29', 'band_30', 'band_31', 'band_32', 'band_33', 'band_34', 'band_35', 'band_36', 'band_37', 'band_38', 'band_39']
+  X_sg.parquet: 4191 non-wavelength columns: ['ID', 'band_1', 'band_2', 'band_3', 'band_4', 'band_5', 'band_6', 'band_7', 'band_8', 'band_9', 'band_10', 'band_11', 'band_12', 'band_13', 'band_14', 'band_15', 'band_16', 'band_17', 'band_18', 'band_19', 'band_20', 'band_21', 'band_22', 'band_23', 'band_24', 'band_25', 'band_26', 'band_27', 'band_28', 'band_29', 'band_30', 'band_31', 'band_32', 'band_33', 'band_34', 'band_35', 'band_36', 'band_37', 'band_38', 'band_39']
+  Y_scaled.parquet: 9 non-wavelength columns: ['ID', 'pH.in.CaCl2', 'pH.in.H2O', 'OC', 'CaCO3', 'N', 'P', 'K', 'CEC']
+  metadata.parquet: 8 non-wavelength columns: ['ID', 'country', 'GPS_LONG', 'GPS_LAT', 'LC1', 'LU1', 'Notes', 'quality_warning']
+  split_ids.csv: 2 non-wavelength columns: ['ID', 'split']
+  Y_scaler.csv: 4 non-wavelength columns: ['target', 'mean', 'sd', 'log_transformed']
+  shared X_snv.parquet & X_raw.parquet: ['ID', 'band_1', 'band_10', 'band_100', 'band_1000', 'band_1001', 'band_1002', 'band_1003', 'band_1004', 'band_1005', 'band_1006', 'band_1007', 'band_1008', 'band_1009', 'band_101', 'band_1010', 'band_1011', 'band_1012', 'band_1013', 'band_1014', 'band_1015', 'band_1016', 'band_1017', 'band_1018', 'band_1019', 'band_102', 'band_1020', 'band_1021', 'band_1022', 'band_1023']
+  shared X_snv.parquet & X_sg.parquet: ['ID', 'band_1', 'band_10', 'band_100', 'band_1000', 'band_1001', 'band_1002', 'band_1003', 'band_1004', 'band_1005', 'band_1006', 'band_1007', 'band_1008', 'band_1009', 'band_101', 'band_1010', 'band_1011', 'band_1012', 'band_1013', 'band_1014', 'band_1015', 'band_1016', 'band_1017', 'band_1018', 'band_1019', 'band_102', 'band_1020', 'band_1021', 'band_1022', 'band_1023']
+  shared X_snv.parquet & Y_scaled.parquet: ['ID']
+  shared X_snv.parquet & metadata.parquet: ['ID']
+  shared X_snv.parquet & split_ids.csv: ['ID']
+  shared X_snv.parquet & Y_scaler.csv: []
+  shared X_raw.parquet & X_sg.parquet: ['ID', 'band_1', 'band_10', 'band_100', 'band_1000', 'band_1001', 'band_1002', 'band_1003', 'band_1004', 'band_1005', 'band_1006', 'band_1007', 'band_1008', 'band_1009', 'band_101', 'band_1010', 'band_1011', 'band_1012', 'band_1013', 'band_1014', 'band_1015', 'band_1016', 'band_1017', 'band_1018', 'band_1019', 'band_102', 'band_1020', 'band_1021', 'band_1022', 'band_1023']
+  shared X_raw.parquet & Y_scaled.parquet: ['ID']
+  shared X_raw.parquet & metadata.parquet: ['ID']
+  shared X_raw.parquet & split_ids.csv: ['ID']
+  shared X_raw.parquet & Y_scaler.csv: []
+  shared X_sg.parquet & Y_scaled.parquet: ['ID']
+  shared X_sg.parquet & metadata.parquet: ['ID']
+  shared X_sg.parquet & split_ids.csv: ['ID']
+  shared X_sg.parquet & Y_scaler.csv: []
+  shared Y_scaled.parquet & metadata.parquet: ['ID']
+  shared Y_scaled.parquet & split_ids.csv: ['ID']
+  shared Y_scaled.parquet & Y_scaler.csv: []
+  shared metadata.parquet & split_ids.csv: ['ID']
+  shared metadata.parquet & Y_scaler.csv: []
+  shared split_ids.csv & Y_scaler.csv: []
+
+==========================================================================================
+ID ALIGNMENT
+==========================================================================================
+  X_snv.parquet:ID: n=19035, unique=19035, first 3=['100', '1000', '10000'], last 2=['9997', '9998']
+  X_raw.parquet:ID: n=19035, unique=19035, first 3=['100', '1000', '10000'], last 2=['9997', '9998']
+  X_sg.parquet:ID: n=19035, unique=19035, first 3=['100', '1000', '10000'], last 2=['9997', '9998']
+  Y_scaled.parquet:ID: n=19035, unique=19035, first 3=['100', '1000', '10000'], last 2=['9997', '9998']
+  metadata.parquet:ID: n=19035, unique=19035, first 3=['100', '1000', '10000'], last 2=['9997', '9998']
+  split_ids.csv:ID: n=19035, unique=19035, first 3=['100', '1000', '10000'], last 2=['9997', '9998']
+  X_snv.parquet:ID  vs  X_raw.parquet:ID: same order=True, common IDs=19035
+  X_snv.parquet:ID  vs  X_sg.parquet:ID: same order=True, common IDs=19035
+  X_snv.parquet:ID  vs  Y_scaled.parquet:ID: same order=True, common IDs=19035
+  X_snv.parquet:ID  vs  metadata.parquet:ID: same order=True, common IDs=19035
+  X_snv.parquet:ID  vs  split_ids.csv:ID: same order=True, common IDs=19035
+  X_raw.parquet:ID  vs  X_sg.parquet:ID: same order=True, common IDs=19035
+  X_raw.parquet:ID  vs  Y_scaled.parquet:ID: same order=True, common IDs=19035
+  X_raw.parquet:ID  vs  metadata.parquet:ID: same order=True, common IDs=19035
+  X_raw.parquet:ID  vs  split_ids.csv:ID: same order=True, common IDs=19035
+  X_sg.parquet:ID  vs  Y_scaled.parquet:ID: same order=True, common IDs=19035
+  X_sg.parquet:ID  vs  metadata.parquet:ID: same order=True, common IDs=19035
+  X_sg.parquet:ID  vs  split_ids.csv:ID: same order=True, common IDs=19035
+  Y_scaled.parquet:ID  vs  metadata.parquet:ID: same order=True, common IDs=19035
+  Y_scaled.parquet:ID  vs  split_ids.csv:ID: same order=True, common IDs=19035
+  metadata.parquet:ID  vs  split_ids.csv:ID: same order=True, common IDs=19035
+
+DONE
