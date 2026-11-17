@@ -1,4 +1,4 @@
-import argparse, os, random, time
+import argparse, json, os, random, time
 import numpy as np, pandas as pd, torch
 from torch.utils.data import DataLoader, Subset
 from src.data import get_loaders, get_real_loaders
@@ -6,7 +6,8 @@ from src.losses import masked_mse
 from src.metrics import results_table
 from src.models.cnn1d import CNN1D
 
-def run(path, split_col, epochs, lr, patience, seed, out, n_overfit=None, variant="snv"):
+def run(path, split_col, epochs, lr, patience, seed, out, n_overfit=None, variant="snv",
+        schedule="none", sched_patience=5):
     # fix the random seeds so results can be repeated
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
@@ -25,7 +26,16 @@ def run(path, split_col, epochs, lr, patience, seed, out, n_overfit=None, varian
 
     model = CNN1D().to(dev)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
+    # learning-rate schedule: halve the learning rate when the validation loss has not
+    # improved for `sched_patience` epochs (smaller steps -> calmer, finer convergence)
+    sched = None
+    if schedule == "plateau":
+        sched = torch.optim.lr_scheduler.ReduceLROnPlateau(
+            opt, mode="min", factor=0.5, patience=sched_patience, min_lr=1e-5)
     os.makedirs(out, exist_ok=True)
+    with open(f"{out}/config.json", "w") as f:   # record the settings of this run
+        json.dump(dict(data=path, variant=variant, epochs=epochs, lr=lr, patience=patience, seed=seed,
+                       schedule=schedule, sched_patience=sched_patience, overfit=n_overfit), f, indent=2)
     best, bad, log = float("inf"), 0, []
 
     def epoch_loss(loader, train):
@@ -48,8 +58,11 @@ def run(path, split_col, epochs, lr, patience, seed, out, n_overfit=None, varian
         tr = epoch_loss(loaders["train"], True)
         va = epoch_loss(loaders["val"], False)
         sec = time.time() - t0
-        log.append(dict(epoch=ep, train=tr, val=va, seconds=sec))
-        print(f"epoch {ep:3d}  train {tr:.4f}  val {va:.4f}  ({sec:.1f} s)", flush=True)
+        cur_lr = opt.param_groups[0]["lr"]      # learning rate used in this epoch
+        if sched is not None:
+            sched.step(va)
+        log.append(dict(epoch=ep, train=tr, val=va, lr=cur_lr, seconds=sec))
+        print(f"epoch {ep:3d}  train {tr:.4f}  val {va:.4f}  lr {cur_lr:.1e}  ({sec:.1f} s)", flush=True)
         if va < best:                           # new best model: save it
             best, bad = va, 0
             torch.save(model.state_dict(), f"{out}/best.pth")
@@ -87,5 +100,9 @@ if __name__ == "__main__":
     a.add_argument("--seed", type=int, default=42)
     a.add_argument("--out", default="runs/dummy_cnn")
     a.add_argument("--overfit", type=int, default=None)
+    a.add_argument("--schedule", default="none", choices=["none", "plateau"],
+                   help="plateau = halve the learning rate when validation loss stalls")
+    a.add_argument("--sched-patience", type=int, default=5)
     a = a.parse_args()
-    run(a.data, a.split, a.epochs, a.lr, a.patience, a.seed, a.out, a.overfit, a.variant)
+    run(a.data, a.split, a.epochs, a.lr, a.patience, a.seed, a.out, a.overfit, a.variant,
+        a.schedule, a.sched_patience)
