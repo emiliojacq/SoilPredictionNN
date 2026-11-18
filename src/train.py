@@ -5,9 +5,10 @@ from src.data import get_loaders, get_real_loaders
 from src.losses import masked_mse
 from src.metrics import results_table
 from src.models.cnn1d import CNN1D
+from src.models.lstm import LSTMNet
 
 def run(path, split_col, epochs, lr, patience, seed, out, n_overfit=None, variant="snv",
-        schedule="none", sched_patience=5):
+        schedule="none", sched_patience=5, model_name="cnn"):
     # fix the random seeds so results can be repeated
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
@@ -23,8 +24,13 @@ def run(path, split_col, epochs, lr, patience, seed, out, n_overfit=None, varian
     if n_overfit:  # debug mode: train on only a handful of samples
         sub = Subset(loaders["train"].dataset, range(n_overfit))
         loaders["train"] = DataLoader(sub, batch_size=n_overfit, shuffle=True)
+        # smaller validation set in debug mode, so the check is quick (also for the slower LSTM)
+        val_sub = Subset(loaders["val"].dataset, range(min(256, len(loaders["val"].dataset))))
+        loaders["val"] = DataLoader(val_sub, batch_size=64)
 
-    model = CNN1D().to(dev)
+    model = (CNN1D() if model_name == "cnn" else LSTMNet()).to(dev)
+    n_par = sum(p.numel() for p in model.parameters())
+    print(f"Model: {model_name} ({n_par:,} parameters)", flush=True)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
     # learning-rate schedule: halve the learning rate when the validation loss has not
     # improved for `sched_patience` epochs (smaller steps -> calmer, finer convergence)
@@ -34,7 +40,7 @@ def run(path, split_col, epochs, lr, patience, seed, out, n_overfit=None, varian
             opt, mode="min", factor=0.5, patience=sched_patience, min_lr=1e-5)
     os.makedirs(out, exist_ok=True)
     with open(f"{out}/config.json", "w") as f:   # record the settings of this run
-        json.dump(dict(data=path, variant=variant, epochs=epochs, lr=lr, patience=patience, seed=seed,
+        json.dump(dict(model=model_name, data=path, variant=variant, epochs=epochs, lr=lr, patience=patience, seed=seed,
                        schedule=schedule, sched_patience=sched_patience, overfit=n_overfit), f, indent=2)
     best, bad, log = float("inf"), 0, []
 
@@ -48,6 +54,8 @@ def run(path, split_col, epochs, lr, patience, seed, out, n_overfit=None, varian
                 if train:
                     opt.zero_grad()
                     loss.backward()
+                    if model_name == "lstm":   # standard safeguard for LSTMs: cap very large updates
+                        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
                     opt.step()
                 total += loss.item() * len(x)
                 n += len(x)
@@ -103,6 +111,7 @@ if __name__ == "__main__":
     a.add_argument("--schedule", default="none", choices=["none", "plateau"],
                    help="plateau = halve the learning rate when validation loss stalls")
     a.add_argument("--sched-patience", type=int, default=5)
+    a.add_argument("--model", default="cnn", choices=["cnn", "lstm"])
     a = a.parse_args()
     run(a.data, a.split, a.epochs, a.lr, a.patience, a.seed, a.out, a.overfit, a.variant,
-        a.schedule, a.sched_patience)
+        a.schedule, a.sched_patience, a.model)
