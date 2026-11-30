@@ -54,3 +54,10 @@ Decision:  clearly below the CNN; roughly PLSR level -> needs improvement (next 
 ## Next
 - E5+: LSTM improvements (e.g. chunked input, conv front-end), CNN optimisation (depth/width, ensemble)
 - Comparison with published LUCAS results
+
+## E6-E10: Round 1 (30 Nov 2026), 3 seeds each, compared with E3 (CNN) / E4 (LSTM)
+E6  cnn_f10    420 inputs (factor 10)      val 0.2738 (ens 0.2666) -> worse, drop
+E7  cnn_b4     4 conv blocks (320k par.)   val 0.2434 (ens 0.2313) -> better, KEEP; starts to overfit
+E8  cnn_aug    augmentation                val 0.2678 (ens 0.2618) -> worse on random split, drop for now
+E9  lstm_ch10  10 values per step          val 0.3134 (ens 0.2972) -> better, but E10 better
+E10 lstm_conv  conv front-end (98k par.)   val 0.2891 (ens 0.2706) -> much better, KEEP

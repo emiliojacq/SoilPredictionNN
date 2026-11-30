@@ -32,7 +32,10 @@ def run(a):
     model = build_model(cfg).to(dev)
     n_par = sum(p.numel() for p in model.parameters())
     print(f"Model: {a.model} ({n_par:,} parameters)", flush=True)
-    opt = torch.optim.Adam(model.parameters(), lr=a.lr)
+    if a.wd > 0:   # weight decay (AdamW): keeps weights small, a regulariser against overfitting
+        opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.wd)
+    else:          # original optimiser (all earlier runs)
+        opt = torch.optim.Adam(model.parameters(), lr=a.lr)
     # learning-rate schedule: halve the learning rate when the validation loss has not
     # improved for `sched_patience` epochs (smaller steps -> calmer, finer convergence)
     sched = None
@@ -124,4 +127,5 @@ if __name__ == "__main__":
     a.add_argument("--frontend", default="none", choices=["none", "conv"], help="LSTM: conv front-end")
     a.add_argument("--augment", default="none", choices=["none", "basic"], help="spectral augmentation (training only)")
     a.add_argument("--aug-strength", type=float, default=1.0)
+    a.add_argument("--wd", type=float, default=0.0, help="weight decay (uses AdamW when > 0)")
     run(a.parse_args())
