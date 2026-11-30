@@ -61,3 +61,13 @@ E7  cnn_b4     4 conv blocks (320k par.)   val 0.2434 (ens 0.2313) -> better, KE
 E8  cnn_aug    augmentation                val 0.2678 (ens 0.2618) -> worse on random split, drop for now
 E9  lstm_ch10  10 values per step          val 0.3134 (ens 0.2972) -> better, but E10 better
 E10 lstm_conv  conv front-end (98k par.)   val 0.2891 (ens 0.2706) -> much better, KEEP
+## E11-E14: Round 2 (30 Nov 2026), 3 seeds each, vs cnn_b4 (E7) / lstm_conv (E10)
+E11 cnn_b4_aug     + augmentation            val 0.2521 (ens 0.2455) -> worse, drop
+E12 cnn_b4_wd      + weight decay 0.01       val 0.2429 (ens 0.2320) -> no difference (within noise), drop
+E13 lstm_conv_h96  hidden 96 (339k params)   val 0.2935 (ens 0.2707) -> no gain, drop
+E14 lstm_conv_aug  + augmentation            val 0.2913 (ens 0.2745) -> slightly worse, drop
+Conclusion: regularisation not needed (early stopping suffices); LSTM is worse than CNN even at equal size.
+
+## FINAL MODELS (chosen on validation, frozen)
+CNN:  cnn_b4    (4 conv blocks, 320k params), 3-seed ensemble, val 0.2313
+LSTM: lstm_conv (conv front-end + BiLSTM, 98k params), 3-seed ensemble, val 0.2706
